@@ -1,2 +1,2 @@
 evaluate:
-	python src/model.py
+	python3 src/model.py
