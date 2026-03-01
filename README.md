@@ -1,5 +1,19 @@
 # ECN 372 – Homework 2
-
+Alyssa Preisano
+**Overview**
+The purpose of this assignment was to build a model that predicts shares on a provided subset of data. I have submitted a GitHub Repo that trains, runs, evaluates, and prints a test MSE
+**Data**
+The data is trained on the provided data 'train.csv' The response variable will be 'shares' which tells us how populat an item is.
+**Preprocessing**
+The following preprocessing steps were included in the code and were necessary prior to modeling:
+- Column names were stripped of "whitespace" which was causing an error when initally running the code. When this error was put into ChatGPT it said that the computer was pulling two different variables due to the space in front of the variable name.
+-The 'url' variable was removed because it caused a runtime error. After asking ChatGPT what this error meant in non-coding terms, it said that 'url' was a non-numerical value so it couldn't be used in the regression, but the code was pulling it into the regression.
+-Only numeric predictor variables were retained for modeling so the linear regression could properly run. Any non-numeric varaibles would cause an error at runtime
+-The shares, our response variable, was separated from the predictors so the model could properly be trained on the relationship between article features and popularity
+**Model Selection**
+a linear regression model was chosen because it is easy to interpret, can provide a visual of the relationship along with the strength, and will show how much variation is in the data. 
+**Evaluation**
+Model Preformance was determined based on the MSE of the test dataset. The code in the Makefile is how the dataset was evaluated. 
 **Prediction assignment.** 
 Build a model to predict article popularity (`shares`) on a held-out test set. 
 You will submit a GitHub repo; I will run **`make evaluate`** to print your model’s test MSE. 
